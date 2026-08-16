@@ -1,6 +1,12 @@
 {
   "version": 2,
-  "buildCommand": "prisma generate --schema=backend/prisma/schema.prisma",
+  "buildCommand": "node build.js",
+  "outputDirectory": "public",
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "backend/**"
+    }
+  },
   "rewrites": [
     {
       "source": "/api/(.*)",

@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "node --watch backend/server.js",
     "start": "node backend/server.js",
-    "build": "prisma generate --schema=backend/prisma/schema.prisma",
-    "vercel-build": "prisma generate --schema=backend/prisma/schema.prisma",
+    "build": "node build.js",
+    "vercel-build": "node build.js",
     "prisma:generate": "prisma generate --schema=backend/prisma/schema.prisma",
     "prisma:push": "prisma db push --schema=backend/prisma/schema.prisma",
     "prisma:seed": "node backend/prisma/seed.js"
