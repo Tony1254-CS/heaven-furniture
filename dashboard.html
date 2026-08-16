@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Account | Furniture Haven</title>
+<meta name="description" content="Manage your Furniture Haven profile, orders, wishlist, and saved addresses.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="dashboard">
+
+<div id="page-loader">
+  <div class="loader-logo">Furniture<span style="color:#8B5E3C;">Haven</span></div>
+  <div class="loader-bar"></div>
+</div>
+
+<header id="site-header"></header>
+
+<main>
+  <div class="page-header">
+    <div class="container">
+      <h1>My Account</h1>
+      <p>Manage your profile, orders, and preferences.</p>
+    </div>
+  </div>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="dash-layout">
+        <aside class="dash-sidebar">
+          <div class="dash-profile">
+            <div class="dash-avatar" id="dashAvatarInitial">?</div>
+            <h4 id="dashUserName">—</h4>
+            <p class="text-muted" id="dashUserEmail" style="font-size:0.82rem;">—</p>
+          </div>
+          <nav class="dash-nav">
+            <a href="#" data-panel="profile" class="active">👤 Profile</a>
+            <a href="#" data-panel="orders">📦 Order History</a>
+            <a href="#" data-panel="wishlist">♡ Wishlist</a>
+            <a href="#" data-panel="addresses">📍 Saved Addresses</a>
+            <a href="#" id="logoutLink">🚪 Log Out</a>
+          </nav>
+        </aside>
+
+        <div>
+          <div class="dash-panel active" id="panel-profile">
+            <div class="dash-card">
+              <h3 class="mb-16">Profile Information</h3>
+              <form id="profileForm">
+                <div class="field-row">
+                  <div class="field"><label>Full Name</label><input type="text" id="profName"></div>
+                  <div class="field"><label>Email Address</label><input type="email" id="profEmail" disabled></div>
+                </div>
+                <div class="field"><label>Phone Number</label><input type="tel" id="profPhone"></div>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="dash-panel" id="panel-orders">
+            <div class="dash-card">
+              <h3 class="mb-16">Order History</h3>
+              <div id="ordersList"></div>
+            </div>
+          </div>
+
+          <div class="dash-panel" id="panel-wishlist">
+            <div class="dash-card">
+              <h3 class="mb-16">My Wishlist</h3>
+              <div class="product-grid" id="dashWishlistGrid"></div>
+            </div>
+          </div>
+
+          <div class="dash-panel" id="panel-addresses">
+            <div class="dash-card">
+              <div class="flex-between mb-16">
+                <h3 style="margin:0;">Saved Addresses</h3>
+                <button class="btn btn-sm btn-outline" id="addAddressBtn">+ Add Address</button>
+              </div>
+              <div id="addressesList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+
+<!-- Add Address Modal -->
+<div class="modal-overlay" id="addressModal">
+  <div class="modal-box" style="position:relative;">
+    <button class="btn-icon modal-close" onclick="closeModal('addressModal')">✕</button>
+    <div class="modal-head"><h3>Add New Address</h3></div>
+    <form id="addressForm">
+      <div class="field"><label>Label</label><input type="text" id="addrLabel" placeholder="Home, Office, etc." required></div>
+      <div class="field"><label>Street Address</label><input type="text" id="addrStreet" required></div>
+      <div class="field-row">
+        <div class="field"><label>City</label><input type="text" id="addrCity" required></div>
+        <div class="field"><label>ZIP Code</label><input type="text" id="addrZip" required></div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Save Address</button>
+    </form>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/products.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

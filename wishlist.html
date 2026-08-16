@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Wishlist | Furniture Haven</title>
+<meta name="description" content="View and manage the furniture you've saved to your wishlist.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="wishlist">
+
+<div id="page-loader">
+  <div class="loader-logo">Furniture<span style="color:#8B5E3C;">Haven</span></div>
+  <div class="loader-bar"></div>
+</div>
+
+<header id="site-header"></header>
+
+<main>
+  <div class="page-header">
+    <div class="container">
+      <h1>My Wishlist</h1>
+      <p>Furniture you've saved for later.</p>
+    </div>
+  </div>
+
+  <section class="section-sm">
+    <div class="container">
+      <div id="wishlistContent"></div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/products.js"></script>
+<script>
+  function renderWishlistPage() {
+    const items = DB.getWishlistDetailed();
+    const container = document.getElementById("wishlistContent");
+    if (!items.length) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <div class="icon">♡</div>
+          <h3>Your wishlist is empty</h3>
+          <p>Save the pieces you love to find them here later.</p>
+          <a href="catalog.html" class="btn btn-primary">Browse Furniture</a>
+        </div>`;
+      return;
+    }
+    container.innerHTML = `<div class="product-grid">${items.map(productCardHTML).join("")}</div>`;
+  }
+  document.addEventListener("DOMContentLoaded", renderWishlistPage);
+</script>
+</body>
+</html>

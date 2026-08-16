@@ -1,0 +1,92 @@
+/* ==========================================================================
+   Furniture Haven — Admin Panel Stylesheet
+   ========================================================================== */
+
+.admin-body { background: #F7F5F2; min-height: 100vh; }
+
+/* --------------------------------- Sidebar --------------------------------- */
+.admin-shell { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+.admin-sidebar {
+  background: var(--color-dark); color: #fff; padding: 28px 20px; position: sticky; top: 0; height: 100vh; overflow-y: auto;
+}
+.admin-logo { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; margin-bottom: 40px; display: block; color: #fff; }
+.admin-logo span { color: var(--color-secondary); }
+.admin-nav a {
+  display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-radius: var(--radius-sm);
+  color: rgba(255,255,255,0.7); font-size: 0.9rem; font-weight: 500; margin-bottom: 4px; transition: var(--transition);
+}
+.admin-nav a:hover { background: rgba(255,255,255,0.06); color: #fff; }
+.admin-nav a.active { background: var(--color-primary); color: #fff; }
+.admin-nav .nav-section-label { text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.08em; color: rgba(255,255,255,0.35); margin: 22px 0 10px 14px; }
+.admin-sidebar-footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); }
+
+/* --------------------------------- Topbar ---------------------------------- */
+.admin-main { padding: 0 0 60px; }
+.admin-topbar {
+  display: flex; align-items: center; justify-content: space-between; padding: 20px 32px;
+  background: #fff; border-bottom: 1px solid rgba(44,44,44,0.06); position: sticky; top: 0; z-index: 100;
+}
+.admin-topbar h1 { font-size: 1.3rem; }
+.admin-topbar-actions { display: flex; align-items: center; gap: 16px; }
+.admin-content { padding: 32px; }
+.admin-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--color-primary); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+
+/* --------------------------------- Stat cards ------------------------------- */
+.stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 28px; }
+.stat-card { background: #fff; border-radius: var(--radius-md); padding: 24px; box-shadow: var(--shadow-sm); display: flex; align-items: center; gap: 16px; }
+.stat-icon { width: 52px; height: 52px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+.stat-icon.blue { background: #E1EAF7; } .stat-icon.green { background: #E1F0E5; } .stat-icon.orange { background: #FCEFD8; } .stat-icon.purple { background: #EAE1F7; }
+.stat-value { font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; }
+.stat-label { font-size: 0.8rem; color: #8a8a8a; }
+.stat-trend { font-size: 0.76rem; font-weight: 600; margin-top: 2px; }
+.stat-trend.up { color: var(--color-success); } .stat-trend.down { color: var(--color-danger); }
+
+/* --------------------------------- Panels / cards --------------------------- */
+.admin-card { background: #fff; border-radius: var(--radius-md); padding: 26px; box-shadow: var(--shadow-sm); margin-bottom: 24px; }
+.admin-card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+.chart-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
+
+/* --------------------------------- Tables ------------------------------------ */
+.admin-table-wrap { overflow-x: auto; }
+.admin-table { width: 100%; border-collapse: collapse; min-width: 640px; }
+.admin-table th { text-align: left; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; color: #8a8a8a; padding: 12px 14px; border-bottom: 1px solid var(--color-accent); }
+.admin-table td { padding: 14px; border-bottom: 1px solid var(--color-accent); font-size: 0.88rem; vertical-align: middle; }
+.admin-table tr:hover td { background: #FAF8F5; }
+.table-prod { display: flex; align-items: center; gap: 12px; }
+.table-prod img { width: 44px; height: 44px; border-radius: var(--radius-sm); object-fit: cover; }
+.table-actions { display: flex; gap: 6px; }
+.table-actions button { width: 32px; height: 32px; border-radius: var(--radius-sm); background: var(--color-accent); transition: var(--transition); }
+.table-actions button:hover { background: var(--color-secondary); }
+.table-actions button.danger:hover { background: var(--color-danger); color: #fff; }
+
+.admin-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+.admin-search { display: flex; align-items: center; gap: 8px; background: var(--color-accent); border-radius: var(--radius-full); padding: 10px 16px; max-width: 320px; flex: 1; }
+.admin-search input { flex: 1; background: transparent; font-size: 0.85rem; }
+.status-select { padding: 6px 10px; border-radius: var(--radius-sm); font-size: 0.78rem; font-weight: 700; border: 1.5px solid transparent; }
+
+/* --------------------------------- Charts (canvas) --------------------------- */
+.chart-canvas-wrap { position: relative; width: 100%; height: 260px; }
+.legend-row { display: flex; gap: 16px; margin-top: 14px; flex-wrap: wrap; }
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: #6b6b6b; }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+/* --------------------------------- Login page --------------------------------- */
+.admin-login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--color-dark); padding: 20px; }
+.admin-login-box { background: #fff; border-radius: var(--radius-lg); padding: 46px; width: 100%; max-width: 420px; box-shadow: var(--shadow-lg); }
+
+/* --------------------------------- Responsive ---------------------------------- */
+@media (max-width: 1100px) {
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .chart-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .admin-shell { grid-template-columns: 1fr; }
+  .admin-sidebar { position: fixed; left: -280px; top: 0; width: 260px; z-index: 800; transition: var(--transition); }
+  .admin-sidebar.open { left: 0; }
+  .admin-menu-toggle { display: inline-flex; }
+}
+@media (max-width: 560px) {
+  .stat-grid { grid-template-columns: 1fr; }
+  .admin-content { padding: 18px; }
+  .admin-topbar { padding: 16px 18px; }
+}

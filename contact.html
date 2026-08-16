@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | Furniture Haven</title>
+<meta name="description" content="Get in touch with the Furniture Haven team — we're happy to help with orders, design questions, or general inquiries.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="contact">
+
+<div id="page-loader">
+  <div class="loader-logo">Furniture<span style="color:#8B5E3C;">Haven</span></div>
+  <div class="loader-bar"></div>
+</div>
+
+<header id="site-header"></header>
+
+<main>
+  <div class="page-header">
+    <div class="container">
+      <h1>Contact Us</h1>
+      <p>We'd love to hear from you. Reach out with any questions.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="contact-layout">
+        <div>
+          <h3 class="mb-24">Get in Touch</h3>
+          <div class="contact-info-card">
+            <div class="ic">📍</div>
+            <div><strong>Visit our Showroom</strong><p class="text-muted" id="contactAddress"></p></div>
+          </div>
+          <div class="contact-info-card">
+            <div class="ic">📧</div>
+            <div><strong>Email Us</strong><p class="text-muted" id="contactEmail"></p></div>
+          </div>
+          <div class="contact-info-card">
+            <div class="ic">📞</div>
+            <div><strong>Call Us</strong><p class="text-muted" id="contactPhone"></p></div>
+          </div>
+          <div class="contact-info-card">
+            <div class="ic">🕐</div>
+            <div><strong>Business Hours</strong><p class="text-muted">Mon–Sat: 9:00 AM – 7:00 PM<br>Sunday: 11:00 AM – 5:00 PM</p></div>
+          </div>
+
+          <div class="map-placeholder">
+            <span style="font-size:2rem;">🗺️</span>
+            <span>Google Maps Embed Placeholder</span>
+          </div>
+        </div>
+
+        <div class="dash-card">
+          <h3 class="mb-16">Send Us a Message</h3>
+          <form id="contactForm" novalidate>
+            <div class="field"><label for="cName">Full Name</label><input type="text" id="cName" required><span class="field-error">Please enter your name.</span></div>
+            <div class="field"><label for="cEmail">Email Address</label><input type="email" id="cEmail" required><span class="field-error">Enter a valid email address.</span></div>
+            <div class="field"><label for="cSubject">Subject</label><input type="text" id="cSubject" required><span class="field-error">Please enter a subject.</span></div>
+            <div class="field"><label for="cMessage">Message</label><textarea id="cMessage" required></textarea><span class="field-error">Please enter your message.</span></div>
+            <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+<script>
+  const settings = DB.getSettings();
+  document.getElementById("contactAddress").textContent = settings.address;
+  document.getElementById("contactEmail").textContent = settings.email;
+  document.getElementById("contactPhone").textContent = settings.phone;
+
+  document.getElementById("contactForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("cName");
+    const email = document.getElementById("cEmail");
+    const subject = document.getElementById("cSubject");
+    const message = document.getElementById("cMessage");
+    let valid = true;
+    valid = fhValidateField(name, name.value.trim().length >= 2, "Please enter your name.") && valid;
+    valid = fhValidateField(email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()), "Enter a valid email address.") && valid;
+    valid = fhValidateField(subject, subject.value.trim().length >= 2, "Please enter a subject.") && valid;
+    valid = fhValidateField(message, message.value.trim().length >= 10, "Message must be at least 10 characters.") && valid;
+    if (!valid) return;
+    showToast("Message sent! We'll get back to you within 24 hours.", "success");
+    e.target.reset();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitle">Product Details | Furniture Haven</title>
+<meta name="description" id="pageDesc" content="View product details, specifications, and reviews at Furniture Haven.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="product">
+
+<div id="page-loader">
+  <div class="loader-logo">Furniture<span style="color:#8B5E3C;">Haven</span></div>
+  <div class="loader-bar"></div>
+</div>
+
+<header id="site-header"></header>
+
+<main>
+  <div class="breadcrumb container" id="breadcrumb"></div>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="pd-layout" id="pdLayout">
+        <!-- populated by JS -->
+      </div>
+
+      <div class="pd-tabs">
+        <button class="pd-tab active" data-tab="desc">Description</button>
+        <button class="pd-tab" data-tab="specs">Specifications</button>
+        <button class="pd-tab" data-tab="reviews">Reviews</button>
+      </div>
+      <div class="pd-tab-content active" id="tab-desc"></div>
+      <div class="pd-tab-content" id="tab-specs"></div>
+      <div class="pd-tab-content" id="tab-reviews"></div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--color-accent);">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">You May Also Like</span>
+        <h2>Related Products</h2>
+      </div>
+      <div class="product-grid reveal" id="relatedGrid"></div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/products.js"></script>
+<script src="js/product.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Store Settings | Furniture Haven Admin</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+<div class="admin-shell">
+  <aside class="admin-sidebar" id="adminSidebar"></aside>
+
+  <div class="admin-main">
+    <div class="admin-topbar" id="adminTopbar"></div>
+
+    <div class="admin-content">
+      <div class="admin-card" style="max-width:640px;">
+        <h3 class="mb-16">Store Information</h3>
+        <form id="settingsForm">
+          <div class="field"><label>Store Name</label><input type="text" id="setStoreName" required></div>
+          <div class="field"><label>Contact Email</label><input type="email" id="setEmail" required></div>
+          <div class="field"><label>Contact Phone</label><input type="tel" id="setPhone" required></div>
+          <div class="field"><label>Store Address</label><textarea id="setAddress" required></textarea></div>
+          <div class="field-row">
+            <div class="field"><label>Instagram Handle</label><input type="text" id="setInstagram"></div>
+            <div class="field"><label>Facebook Page</label><input type="text" id="setFacebook"></div>
+          </div>
+          <button type="submit" class="btn btn-primary">Save Settings</button>
+        </form>
+      </div>
+
+      <div class="admin-card" style="max-width:640px;">
+        <h3 class="mb-16">Admin Account</h3>
+        <p class="text-muted mb-16">Demo credentials are fixed for this project — email: <strong>smnabilausaf@gmail.com</strong>, password: <strong>admin123</strong>.</p>
+        <button class="btn btn-outline" id="settingsLogoutBtn">Log Out of Admin Panel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/data.js"></script>
+<script src="../js/main.js"></script>
+<script src="js/admin.js"></script>
+<script>
+  if (requireAdminAuth()) {
+    renderAdminSidebar("settings");
+    renderAdminTopbar("Store Settings");
+
+    const settings = DB.getSettings();
+    document.getElementById("setStoreName").value = settings.storeName || "";
+    document.getElementById("setEmail").value = settings.email || "";
+    document.getElementById("setPhone").value = settings.phone || "";
+    document.getElementById("setAddress").value = settings.address || "";
+    document.getElementById("setInstagram").value = settings.instagram || "";
+    document.getElementById("setFacebook").value = settings.facebook || "";
+
+    document.getElementById("settingsForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      DB.saveSettings({
+        storeName: document.getElementById("setStoreName").value.trim(),
+        email: document.getElementById("setEmail").value.trim(),
+        phone: document.getElementById("setPhone").value.trim(),
+        address: document.getElementById("setAddress").value.trim(),
+        instagram: document.getElementById("setInstagram").value.trim(),
+        facebook: document.getElementById("setFacebook").value.trim()
+      });
+      showToast("Store settings updated successfully", "success");
+    });
+
+    document.getElementById("settingsLogoutBtn").addEventListener("click", adminLogout);
+  }
+</script>
+</body>
+</html>

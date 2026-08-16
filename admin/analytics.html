@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analytics | Furniture Haven Admin</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+<div class="admin-shell">
+  <aside class="admin-sidebar" id="adminSidebar"></aside>
+
+  <div class="admin-main">
+    <div class="admin-topbar" id="adminTopbar"></div>
+
+    <div class="admin-content">
+      <div class="stat-grid" id="analyticsStats"></div>
+
+      <div class="admin-card">
+        <div class="admin-card-head"><h3 style="margin:0;">Monthly Revenue Trend</h3></div>
+        <div class="chart-canvas-wrap"><canvas id="monthlyRevenueChart"></canvas></div>
+      </div>
+
+      <div class="chart-grid">
+        <div class="admin-card">
+          <div class="admin-card-head"><h3 style="margin:0;">Orders by Category</h3></div>
+          <div class="chart-canvas-wrap"><canvas id="categoryBarChart"></canvas></div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-head"><h3 style="margin:0;">Revenue Share by Category</h3></div>
+          <div class="chart-canvas-wrap"><canvas id="categoryDonut"></canvas></div>
+          <div class="legend-row" id="categoryLegend"></div>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <div class="admin-card-head"><h3 style="margin:0;">Product Rating Distribution</h3></div>
+        <div class="chart-canvas-wrap"><canvas id="ratingBarChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/data.js"></script>
+<script src="../js/main.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/admin-analytics.js"></script>
+</body>
+</html>

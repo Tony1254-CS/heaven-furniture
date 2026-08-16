@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | Furniture Haven</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+<div class="admin-shell">
+  <aside class="admin-sidebar" id="adminSidebar"></aside>
+
+  <div class="admin-main">
+    <div class="admin-topbar" id="adminTopbar"></div>
+
+    <div class="admin-content">
+      <div class="stat-grid" id="statGrid"></div>
+
+      <div class="chart-grid">
+        <div class="admin-card">
+          <div class="admin-card-head">
+            <h3 style="margin:0;">Revenue — Last 14 Days</h3>
+          </div>
+          <div class="chart-canvas-wrap"><canvas id="revenueChart"></canvas></div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-head">
+            <h3 style="margin:0;">Orders by Status</h3>
+          </div>
+          <div class="chart-canvas-wrap"><canvas id="statusDonut"></canvas></div>
+          <div class="legend-row" id="donutLegend"></div>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <div class="admin-card-head">
+          <h3 style="margin:0;">Recent Orders</h3>
+          <a href="orders.html" class="btn btn-sm btn-outline">View All Orders</a>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Order ID</th><th>Customer</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th></tr></thead>
+            <tbody id="recentOrdersBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <div class="admin-card-head">
+          <h3 style="margin:0;">Top Selling Products</h3>
+          <a href="products.html" class="btn btn-sm btn-outline">Manage Products</a>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Rating</th><th>Stock</th></tr></thead>
+            <tbody id="topProductsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/data.js"></script>
+<script src="../js/main.js"></script>
+<script src="js/admin.js"></script>
+<script>
+  if (requireAdminAuth()) {
+    renderAdminSidebar("dashboard");
+    renderAdminTopbar("Dashboard Overview");
+
+    const products = DB.getProducts();
+    const orders = DB.getOrders();
+    const users = DB.getUsers();
+
+    const totalRevenue = orders.reduce((sum, o) => sum + (o.total || o.items.reduce((s, i) => s + i.price * i.qty, 0)), 0);
+
+    document.getElementById("statGrid").innerHTML = `
+      <div class="stat-card"><div class="stat-icon blue">🪑</div><div><div class="stat-value">${products.length}</div><div class="stat-label">Total Products</div><div class="stat-trend up">↑ Fully stocked catalog</div></div></div>
+      <div class="stat-card"><div class="stat-icon orange">📦</div><div><div class="stat-value">${orders.length}</div><div class="stat-label">Total Orders</div><div class="stat-trend up">↑ 12% vs last month</div></div></div>
+      <div class="stat-card"><div class="stat-icon green">💰</div><div><div class="stat-value">${money(totalRevenue)}</div><div class="stat-label">Total Revenue</div><div class="stat-trend up">↑ 8% vs last month</div></div></div>
+      <div class="stat-card"><div class="stat-icon purple">👥</div><div><div class="stat-value">${users.length}</div><div class="stat-label">Total Customers</div><div class="stat-trend up">↑ Growing steadily</div></div></div>
+    `;
+
+    // Revenue over last 14 days (derived deterministically from orders + seed)
+    const days = [];
+    const revByDay = [];
+    for (let i = 13; i >= 0; i--) {
+      const d = new Date(Date.now() - i * 86400000);
+      days.push(d.toLocaleDateString("en-US", { month: "short", day: "numeric" }));
+      const dayTotal = orders
+        .filter((o) => new Date(o.date).toDateString() === d.toDateString())
+        .reduce((s, o) => s + (o.total || o.items.reduce((x, it) => x + it.price * it.qty, 0)), 0);
+      revByDay.push(dayTotal);
+    }
+    drawLineChart("revenueChart", days, revByDay);
+
+    // Orders by status donut
+    const statuses = ["Pending", "Processing", "Delivered"];
+    const statusColors = ["#C99A3E", "#3B6EA8", "#4C7A5E"];
+    const statusCounts = statuses.map((s) => orders.filter((o) => o.status === s).length);
+    drawDonutChart("statusDonut", statuses, statusCounts, statusColors);
+    document.getElementById("donutLegend").innerHTML = statuses.map((s, i) => `
+      <div class="legend-item"><span class="legend-dot" style="background:${statusColors[i]};"></span>${s} (${statusCounts[i]})</div>
+    `).join("");
+
+    // Recent orders table
+    document.getElementById("recentOrdersBody").innerHTML = orders.slice(0, 6).map((o) => `
+      <tr>
+        <td><strong>#${o.id}</strong></td>
+        <td>${o.customerName}</td>
+        <td>${new Date(o.date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</td>
+        <td>${o.items.length}</td>
+        <td>${money(o.total || o.items.reduce((s, i) => s + i.price * i.qty, 0))}</td>
+        <td><span class="order-status status-${o.status.toLowerCase()}">${o.status}</span></td>
+      </tr>`).join("");
+
+    // Top products (by rating*reviews as a proxy for "selling")
+    const top = [...products].sort((a, b) => (b.rating * b.reviewCount) - (a.rating * a.reviewCount)).slice(0, 6);
+    document.getElementById("topProductsBody").innerHTML = top.map((p) => `
+      <tr>
+        <td><div class="table-prod"><img src="${p.thumbnail}" alt="${p.name}"><span>${p.name}</span></div></td>
+        <td>${p.categoryName}</td>
+        <td>${money(p.price)}</td>
+        <td>★ ${p.rating} (${p.reviewCount})</td>
+        <td>${p.stock}</td>
+      </tr>`).join("");
+  }
+</script>
+</body>
+</html>

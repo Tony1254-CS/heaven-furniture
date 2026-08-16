@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login | Furniture Haven</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+<div class="admin-login-wrap">
+  <div class="admin-login-box">
+    <div class="text-center mb-24">
+      <span class="logo" style="font-size:1.6rem;">Furniture<span>Haven</span></span>
+      <p class="text-muted mt-8">Admin Panel Login</p>
+    </div>
+    <div class="demo-hint">
+      Demo credentials — Email: <strong>smnabilausaf@gmail.com</strong> · Password: <strong>admin123</strong>
+    </div>
+    <form id="adminLoginForm" novalidate>
+      <div class="field">
+        <label for="adminEmail">Email Address</label>
+        <input type="email" id="adminEmail" value="smnabilausaf@gmail.com" required>
+        <span class="field-error">Enter a valid email address.</span>
+      </div>
+      <div class="field">
+        <label for="adminPassword">Password</label>
+        <input type="password" id="adminPassword" placeholder="••••••••" required>
+        <span class="field-error">Incorrect password.</span>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Log In to Dashboard</button>
+    </form>
+    <p class="auth-switch"><a href="../index.html">← Back to store</a></p>
+  </div>
+</div>
+
+<script src="../js/data.js"></script>
+<script src="../js/main.js"></script>
+<script>
+  const ADMIN_CREDENTIALS = { email: "smnabilausaf@gmail.com", password: "admin123" };
+
+  if (DB.getAdminSession()) window.location.href = "dashboard.html";
+
+  document.getElementById("adminLoginForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const emailInput = document.getElementById("adminEmail");
+    const passInput = document.getElementById("adminPassword");
+    const email = emailInput.value.trim();
+    const password = passInput.value;
+
+    if (email.toLowerCase() === ADMIN_CREDENTIALS.email && password === ADMIN_CREDENTIALS.password) {
+      DB.setAdminSession({ name: "Admin", email });
+      showToast("Welcome back, Admin!", "success");
+      setTimeout(() => { window.location.href = "dashboard.html"; }, 500);
+    } else {
+      passInput.closest(".field").classList.add("error");
+      showToast("Invalid admin credentials.", "error");
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Furniture Haven | Luxury Furniture for Modern Living</title>
+<meta name="description" content="Shop premium, handcrafted furniture at Furniture Haven — sofas, beds, dining sets, office furniture and more. Modern luxury for every room.">
+<meta name="keywords" content="furniture, luxury furniture, sofa, bed, dining table, office furniture, home decor">
+<meta property="og:title" content="Furniture Haven | Luxury Furniture for Modern Living">
+<meta property="og:description" content="Handcrafted premium furniture designed for modern homes.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="home">
+
+<div id="page-loader">
+  <div class="loader-logo">Furniture<span style="color:#8B5E3C;">Haven</span></div>
+  <div class="loader-bar"></div>
+</div>
+
+<header id="site-header"></header>
+
+<main>
+  <!-- ============ HERO SLIDER ============ -->
+  <section class="hero-slider" id="heroSlider" aria-label="Featured collections">
+    <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1600210492493-0946911123ea?w=1600&q=80')">
+      <div class="hero-content">
+        <span class="eyebrow">New Season Collection</span>
+        <h1>Furniture that feels like home</h1>
+        <p>Discover handcrafted pieces built with premium materials — designed to bring modern luxury into every room.</p>
+        <a href="catalog.html" class="btn btn-primary">Shop the Collection</a>
+      </div>
+    </div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=1600&q=80')">
+      <div class="hero-content">
+        <span class="eyebrow">Bedroom Edit</span>
+        <h1>Rest, reimagined</h1>
+        <p>Sink into beds and bedroom furniture crafted for comfort, made to last a lifetime.</p>
+        <a href="catalog.html?category=bed" class="btn btn-primary">Explore Beds</a>
+      </div>
+    </div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&q=80')">
+      <div class="hero-content">
+        <span class="eyebrow">Work From Home</span>
+        <h1>Office spaces, elevated</h1>
+        <p>Ergonomic, elegant office furniture that makes every work day feel effortless.</p>
+        <a href="catalog.html?category=office" class="btn btn-primary">Shop Office</a>
+      </div>
+    </div>
+    <button class="hero-arrow prev" id="heroPrev" aria-label="Previous slide">‹</button>
+    <button class="hero-arrow next" id="heroNext" aria-label="Next slide">›</button>
+    <div class="hero-dots" id="heroDots"></div>
+  </section>
+
+  <!-- ============ CATEGORIES ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Browse</span>
+        <h2>Shop by Category</h2>
+        <p>Ten curated categories, each built around craftsmanship and comfort.</p>
+      </div>
+      <div class="cat-grid reveal" id="categoryGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURED ============ -->
+  <section class="section" style="background:var(--color-accent);">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Curated For You</span>
+        <h2>Featured Furniture</h2>
+        <p>Our design team's top picks this month.</p>
+      </div>
+      <div class="product-grid reveal" id="featuredGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ NEW ARRIVALS ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Just Landed</span>
+        <h2>New Arrivals</h2>
+        <p>The latest additions to the Furniture Haven collection.</p>
+      </div>
+      <div class="product-grid reveal" id="newArrivalsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ BEST SELLERS ============ -->
+  <section class="section" style="background:var(--color-accent);">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Customer Favorites</span>
+        <h2>Best Sellers</h2>
+        <p>The pieces our customers can't stop buying.</p>
+      </div>
+      <div class="product-grid reveal" id="bestSellersGrid"></div>
+      <div class="text-center mt-32 reveal">
+        <a href="catalog.html" class="btn btn-outline">View All Products</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Testimonials</span>
+        <h2>Loved by Homeowners &amp; Designers</h2>
+      </div>
+      <div class="testi-grid reveal">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>"The quality is unmatched. Our living room finally feels complete — the sofa is the centerpiece of every gathering now."</p>
+          <div class="testi-person">
+            <img class="testi-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop" alt="">
+            <div><div class="testi-name">Rachel Adams</div><div class="testi-role">Homeowner, Austin</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>"As an interior designer, I'm picky about sourcing. Furniture Haven consistently delivers pieces my clients love."</p>
+          <div class="testi-person">
+            <img class="testi-avatar" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop" alt="">
+            <div><div class="testi-name">Marcus Lee</div><div class="testi-role">Interior Designer</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>"Furnished our entire office in two weeks. Delivery was seamless and the desks look incredible."</p>
+          <div class="testi-person">
+            <img class="testi-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" alt="">
+            <div><div class="testi-name">Priya Shah</div><div class="testi-role">Office Manager</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEWSLETTER ============ -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="newsletter reveal">
+        <div>
+          <h3>Join the Furniture Haven list</h3>
+          <p>Get early access to new collections and members-only offers.</p>
+        </div>
+        <form class="newsletter-form">
+          <input type="email" placeholder="Enter your email" required aria-label="Email address">
+          <button class="btn btn-light" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/products.js"></script>
+<script>
+  // ---- Category grid ----
+  document.getElementById("categoryGrid").innerHTML = FH.CATEGORIES.map(c => `
+    <a href="catalog.html?category=${c.slug}" class="cat-tile">
+      <div class="icon">${c.icon}</div>
+      <h4>${c.name}</h4>
+    </a>
+  `).join("");
+
+  // ---- Product rails ----
+  const allProducts = DB.getProducts();
+  const featured = allProducts.filter(p => p.isBestSeller || p.isNew).slice(0, 8);
+  const newArrivals = allProducts.filter(p => p.isNew).slice(0, 4);
+  const bestSellers = allProducts.filter(p => p.isBestSeller).slice(0, 4);
+
+  document.getElementById("featuredGrid").innerHTML = (featured.length ? featured : allProducts.slice(0,8)).map(productCardHTML).join("");
+  document.getElementById("newArrivalsGrid").innerHTML = (newArrivals.length ? newArrivals : allProducts.slice(8,12)).map(productCardHTML).join("");
+  document.getElementById("bestSellersGrid").innerHTML = (bestSellers.length ? bestSellers : allProducts.slice(12,16)).map(productCardHTML).join("");
+
+  // ---- Hero slider ----
+  (function initHero() {
+    const slides = document.querySelectorAll(".hero-slide");
+    const dotsWrap = document.getElementById("heroDots");
+    let current = 0;
+    slides.forEach((_, i) => {
+      const dot = document.createElement("button");
+      if (i === 0) dot.classList.add("active");
+      dot.addEventListener("click", () => goTo(i));
+      dotsWrap.appendChild(dot);
+    });
+    function goTo(i) {
+      slides[current].classList.remove("active");
+      dotsWrap.children[current].classList.remove("active");
+      current = (i + slides.length) % slides.length;
+      slides[current].classList.add("active");
+      dotsWrap.children[current].classList.add("active");
+    }
+    document.getElementById("heroNext").addEventListener("click", () => goTo(current + 1));
+    document.getElementById("heroPrev").addEventListener("click", () => goTo(current - 1));
+    setInterval(() => goTo(current + 1), 6000);
+  })();
+</script>
+</body>
+</html>

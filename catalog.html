@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop All Furniture | Furniture Haven</title>
+<meta name="description" content="Browse our full catalog of premium furniture — filter by category, price, and rating to find your perfect piece.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="catalog">
+
+<div id="page-loader">
+  <div class="loader-logo">Furniture<span style="color:#8B5E3C;">Haven</span></div>
+  <div class="loader-bar"></div>
+</div>
+
+<header id="site-header"></header>
+
+<main>
+  <div class="page-header">
+    <div class="container">
+      <h1 id="catalogTitle">Shop All Furniture</h1>
+      <p>Explore our full collection of handcrafted, premium pieces.</p>
+    </div>
+  </div>
+
+  <div class="breadcrumb container">
+    <a href="index.html">Home</a><span class="sep">/</span><span class="current" id="breadcrumbCurrent">Shop</span>
+  </div>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="catalog-layout">
+
+        <!-- ===== FILTERS ===== -->
+        <aside class="filters-panel" id="filtersPanel">
+          <div class="flex-between mb-16">
+            <h4 style="margin:0;">Filters</h4>
+            <button class="btn-sm" id="clearFilters" style="color:var(--color-primary);font-weight:600;">Clear All</button>
+          </div>
+
+          <div class="filter-group">
+            <h4>Category</h4>
+            <div id="categoryFilters"></div>
+          </div>
+
+          <div class="filter-group">
+            <h4>Price Range</h4>
+            <div class="price-inputs">
+              <input type="number" id="minPrice" placeholder="Min" min="0">
+              <span>–</span>
+              <input type="number" id="maxPrice" placeholder="Max" min="0">
+            </div>
+            <input type="range" min="0" max="3000" step="50" value="3000" class="range-slider" id="priceSlider">
+          </div>
+
+          <div class="filter-group">
+            <h4>Minimum Rating</h4>
+            <div class="rating-filter" id="ratingFilters">
+              <label class="filter-check"><input type="radio" name="rating" value="4"> <span class="stars" style="color:var(--color-star);">★★★★☆</span> &amp; up</label>
+              <label class="filter-check"><input type="radio" name="rating" value="3"> <span class="stars" style="color:var(--color-star);">★★★☆☆</span> &amp; up</label>
+              <label class="filter-check"><input type="radio" name="rating" value="2"> <span class="stars" style="color:var(--color-star);">★★☆☆☆</span> &amp; up</label>
+              <label class="filter-check"><input type="radio" name="rating" value="1"> <span class="stars" style="color:var(--color-star);">★☆☆☆☆</span> &amp; up</label>
+              <label class="filter-check"><input type="radio" name="rating" value="0" checked> Any Rating</label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h4>Availability</h4>
+            <label class="filter-check"><input type="checkbox" id="inStockOnly"> In Stock Only</label>
+          </div>
+
+          <button class="btn btn-primary btn-block" id="applyFiltersMobile">Apply Filters</button>
+        </aside>
+
+        <!-- ===== PRODUCT GRID ===== -->
+        <div>
+          <div class="catalog-toolbar">
+            <div class="catalog-search">
+              🔍 <input type="text" id="catalogSearch" placeholder="Search products...">
+            </div>
+            <div class="toolbar-right">
+              <span class="result-count" id="resultCount"></span>
+              <select class="sort-select" id="sortSelect">
+                <option value="default">Sort: Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating">Highest Rated</option>
+                <option value="newest">Newest</option>
+                <option value="name">Name: A-Z</option>
+              </select>
+              <div class="view-toggle">
+                <button class="active" id="gridViewBtn" aria-label="Grid view">▦</button>
+                <button id="listViewBtn" aria-label="List view">☰</button>
+              </div>
+              <button class="btn-icon" id="filterToggleMobile" aria-label="Toggle filters" style="display:none;">⚙</button>
+            </div>
+          </div>
+
+          <div class="active-filters" id="activeFilters"></div>
+
+          <div class="product-grid" id="productGrid">
+            <div class="p-card skel-card skeleton"></div><div class="p-card skel-card skeleton"></div>
+            <div class="p-card skel-card skeleton"></div><div class="p-card skel-card skeleton"></div>
+            <div class="p-card skel-card skeleton"></div><div class="p-card skel-card skeleton"></div>
+            <div class="p-card skel-card skeleton"></div><div class="p-card skel-card skeleton"></div>
+          </div>
+
+          <div class="empty-state" id="emptyState" style="display:none;">
+            <div class="icon">🔍</div>
+            <h3>No products found</h3>
+            <p>Try adjusting your filters or search term.</p>
+            <button class="btn btn-primary" id="resetFromEmpty">Reset Filters</button>
+          </div>
+
+          <div class="pagination" id="pagination"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/products.js"></script>
+<script src="js/catalog.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Customers | Furniture Haven Admin</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+<div class="admin-shell">
+  <aside class="admin-sidebar" id="adminSidebar"></aside>
+
+  <div class="admin-main">
+    <div class="admin-topbar" id="adminTopbar"></div>
+
+    <div class="admin-content">
+      <div class="admin-card">
+        <div class="admin-toolbar">
+          <div class="admin-search">🔍 <input type="text" id="custSearch" placeholder="Search customers..."></div>
+          <span class="text-muted" id="custCount"></span>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Customer</th><th>Email</th><th>Phone</th><th>Joined</th><th>Orders</th><th>Total Spent</th><th>Actions</th></tr></thead>
+            <tbody id="customersBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Customer Detail Modal -->
+<div class="modal-overlay" id="customerModal">
+  <div class="modal-box" style="max-width:520px;position:relative;">
+    <button class="btn-icon modal-close" onclick="closeModal('customerModal')">✕</button>
+    <div class="modal-head"><h3>Customer Details</h3></div>
+    <div id="customerModalBody"></div>
+  </div>
+</div>
+
+<script src="../js/data.js"></script>
+<script src="../js/main.js"></script>
+<script src="js/admin.js"></script>
+<script>
+  if (requireAdminAuth()) {
+    renderAdminSidebar("customers");
+    renderAdminTopbar("Manage Customers");
+
+    let search = "";
+
+    function getCustomerStats(user) {
+      const orders = DB.getOrdersByEmail(user.email);
+      const totalSpent = orders.reduce((s, o) => s + (o.total || o.items.reduce((x, i) => x + i.price * i.qty, 0)), 0);
+      return { orders, totalSpent };
+    }
+
+    function render() {
+      let users = DB.getUsers();
+      if (search.trim()) {
+        const q = search.trim().toLowerCase();
+        users = users.filter((u) => u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q));
+      }
+      document.getElementById("custCount").textContent = `${users.length} customer${users.length !== 1 ? "s" : ""}`;
+
+      document.getElementById("customersBody").innerHTML = users.length ? users.map((u) => {
+        const { orders, totalSpent } = getCustomerStats(u);
+        return `
+        <tr>
+          <td><div class="table-prod"><div class="admin-avatar" style="width:36px;height:36px;font-size:0.85rem;">${u.name.charAt(0)}</div><span>${u.name}</span></div></td>
+          <td>${u.email}</td>
+          <td>${u.phone || "—"}</td>
+          <td>${new Date(u.joined).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</td>
+          <td>${orders.length}</td>
+          <td>${money(totalSpent)}</td>
+          <td><div class="table-actions"><button title="View" data-view="${u.id}">👁</button></div></td>
+        </tr>`;
+      }).join("") : `<tr><td colspan="7" class="text-center text-muted" style="padding:60px 20px;">
+          No registered customers yet. Customers will appear here once they create an account on the store.
+        </td></tr>`;
+    }
+
+    document.getElementById("custSearch").addEventListener("input", (e) => { search = e.target.value; render(); });
+
+    document.getElementById("customersBody").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-view]");
+      if (!btn) return;
+      const user = DB.getUsers().find((u) => u.id === Number(btn.dataset.view));
+      if (!user) return;
+      const { orders, totalSpent } = getCustomerStats(user);
+      document.getElementById("customerModalBody").innerHTML = `
+        <div class="summary-row"><span>Name</span><span>${user.name}</span></div>
+        <div class="summary-row"><span>Email</span><span>${user.email}</span></div>
+        <div class="summary-row"><span>Phone</span><span>${user.phone || "—"}</span></div>
+        <div class="summary-row"><span>Joined</span><span>${new Date(user.joined).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</span></div>
+        <div class="summary-row"><span>Total Orders</span><span>${orders.length}</span></div>
+        <div class="summary-row total"><span>Total Spent</span><span>${money(totalSpent)}</span></div>
+        <h4 class="mt-24 mb-8">Saved Addresses</h4>
+        ${(user.addresses || []).length ? user.addresses.map((a) => `<div class="address-card"><strong>${a.label}</strong><p class="text-muted mt-8">${a.street}, ${a.city}, ${a.zip}</p></div>`).join("") : '<p class="text-muted">No saved addresses.</p>'}
+      `;
+      openModal("customerModal");
+    });
+
+    render();
+  }
+</script>
+</body>
+</html>
