@@ -8,7 +8,9 @@ const FH = {}; // Global namespace to avoid polluting window
 
 const SUPABASE_URL = "https://lmxitkocacmyylasnoqm.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Yqd2RE5InMEXEb1n-gL6OQ_mw_cxzx5";
-const API_BASE = "http://localhost:3001/api";
+const API_BASE = (typeof window !== "undefined" && (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") && window.location.port !== "" && window.location.port !== "3001")
+  ? "http://localhost:3001/api"
+  : "/api";
 
 window.FH_API = {
   async request(path, init = {}) {

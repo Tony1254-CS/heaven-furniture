@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "buildCommand": "prisma generate --schema=backend/prisma/schema.prisma",
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index.js"
+    }
+  ]
+}
