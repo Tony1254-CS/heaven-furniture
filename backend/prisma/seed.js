@@ -1,5 +1,13 @@
+import path from "path";
+import { fileURLToPath } from "url";
+import dotenv from "dotenv";
 import bcrypt from "bcryptjs";
 import { PrismaClient } from "@prisma/client";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+dotenv.config({ path: path.join(__dirname, "../.env") });
+dotenv.config();
 
 const prisma = new PrismaClient();
 const categories = [
@@ -17,15 +25,55 @@ const categories = [
 
 function random(seed) { let state = seed % 2147483647 || 1; return () => ((state = state * 16807 % 2147483647) - 1) / 2147483646; }
 
+const SUPABASE_URL = process.env.SUPABASE_URL || "https://lmxitkocacmyylasnoqm.supabase.co";
+const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+async function syncToSupabaseAuth(email, password, firstName, lastName, role = "CUSTOMER") {
+  try {
+    const res = await fetch(`${SUPABASE_URL}/auth/v1/admin/users`, {
+      method: "POST",
+      headers: {
+        apikey: SERVICE_KEY,
+        Authorization: `Bearer ${SERVICE_KEY}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        email,
+        password,
+        email_confirm: true,
+        user_metadata: {
+          first_name: firstName,
+          last_name: lastName,
+          full_name: `${firstName} ${lastName}`,
+          role
+        }
+      })
+    });
+    const data = await res.json();
+    if (res.ok) {
+      console.log(`Synced to Supabase Auth: ${email}`);
+    } else if (data.msg?.includes("already") || data.message?.includes("already")) {
+      console.log(`Already in Supabase Auth: ${email}`);
+    }
+  } catch (err) {
+    console.warn(`Supabase Auth sync note for ${email}:`, err.message);
+  }
+}
+
 async function main() {
   await prisma.payment.deleteMany(); await prisma.orderItem.deleteMany(); await prisma.order.deleteMany(); await prisma.review.deleteMany();
   await prisma.cartItem.deleteMany(); await prisma.wishlistItem.deleteMany(); await prisma.cart.deleteMany(); await prisma.address.deleteMany();
   await prisma.productImage.deleteMany(); await prisma.product.deleteMany(); await prisma.category.deleteMany(); await prisma.appSetting.deleteMany(); await prisma.user.deleteMany();
   const passwordHash = await bcrypt.hash("Admin123!", 12);
   const admin = await prisma.user.create({ data: { firstName: "Store", lastName: "Admin", email: "admin@furniturehaven.com", passwordHash, role: "ADMIN", phone: "+1 (555) 010-2938" } });
-  const customers = await Promise.all(["Alice Johnson", "Robert Chen", "Maria Garcia", "Tom Wilson", "Linda Park", "Kevin Brooks"].map((name, index) => {
+  await syncToSupabaseAuth("admin@furniturehaven.com", "Admin123!", "Store", "Admin", "ADMIN");
+
+  const customers = await Promise.all(["Alice Johnson", "Robert Chen", "Maria Garcia", "Tom Wilson", "Linda Park", "Kevin Brooks"].map(async (name, index) => {
     const [firstName, lastName] = name.split(" ");
-    return prisma.user.create({ data: { firstName, lastName, email: `customer${index + 1}@example.com`, passwordHash, phone: "+1 (555) 010-1000" } });
+    const email = `customer${index + 1}@example.com`;
+    const user = await prisma.user.create({ data: { firstName, lastName, email, passwordHash, phone: "+1 (555) 010-1000" } });
+    await syncToSupabaseAuth(email, "Admin123!", firstName, lastName, "CUSTOMER");
+    return user;
   }));
   await Promise.all([admin, ...customers].map((user) => prisma.cart.create({ data: { userId: user.id } })));
   const categoryRows = await Promise.all(categories.map(([slug, name, icon]) => prisma.category.create({ data: { slug, name, icon } })));

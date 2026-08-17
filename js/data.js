@@ -118,6 +118,48 @@ window.FH_SUPABASE = {
       console.warn("Supabase product fetch failed. Falling back to local data.", error);
       return null;
     }
+  },
+
+  async signUp({ email, password, name, phone }) {
+    const res = await fetch(`${SUPABASE_URL}/auth/v1/signup`, {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+        apikey: SUPABASE_KEY
+      },
+      body: JSON.stringify({
+        email,
+        password,
+        data: {
+          full_name: name,
+          name,
+          phone
+        }
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.msg || data.message || data.error_description || "Supabase signup failed.");
+    }
+    return data;
+  },
+
+  async signIn({ email, password }) {
+    const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+        apikey: SUPABASE_KEY
+      },
+      body: JSON.stringify({ email, password })
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.msg || data.message || data.error_description || "Invalid email or password.");
+    }
+    return data;
   }
 };
 

@@ -1,6 +1,7 @@
 import bcrypt from "bcryptjs";
 import { prisma } from "../config/prisma.js";
 import { userRepository } from "../repositories/userRepository.js";
+import { createSupabaseAuthUser } from "./supabaseAuth.js";
 import { ApiError } from "../utils/ApiError.js";
 import { publicUser } from "../utils/formatters.js";
 
@@ -15,6 +16,17 @@ export async function register(input) {
   const names = input.name ? splitName(input.name) : { firstName: input.firstName, lastName: input.lastName };
   const user = await userRepository.create({ ...names, email: input.email, phone: input.phone || null, passwordHash: await bcrypt.hash(input.password, 12) });
   await prisma.cart.create({ data: { userId: user.id } });
+
+  // Sync to Supabase Authentication (auth.users)
+  await createSupabaseAuthUser({
+    email: input.email,
+    password: input.password,
+    firstName: names.firstName,
+    lastName: names.lastName,
+    phone: input.phone,
+    role: user.role
+  });
+
   return publicUser(user);
 }
 
